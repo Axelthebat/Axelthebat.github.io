@@ -70,6 +70,24 @@ function preencherDetalhe(regra) {
   fragmento.textContent = regra.dataset.fragment;
 }
 
+// Faz as linhas do finding entrarem em sequencia quando ele troca.
+function animarFinding(finding) {
+  if (prefereMenosMovimento || !finding) return;
+  finding.classList.remove("animar");
+  void finding.offsetWidth;
+  finding.classList.add("animar");
+}
+
+// Mantem os botoes do primeiro sinalizando o finding que esta no plinto.
+function sincronizarBotoes(findings, jaVisivel) {
+  const botoes = document.querySelectorAll(".finding-nav button");
+  if (!botoes.length) return;
+  const ativo = jaVisivel ? Array.from(findings).findIndex((f) => f.dataset.active === "true") : -1;
+  botoes.forEach((botao, indice) => {
+    botao.setAttribute("aria-pressed", String(indice === ativo));
+  });
+}
+
 // Essa funcao marca a linha escolhida da tabela e sincroniza o plinto.
 function selecionarRegra(regra) {
   const linhas = document.querySelectorAll("#rules-body tr");
@@ -103,6 +121,9 @@ function selecionarRegra(regra) {
     findings[0].querySelectorAll("dd")[3].textContent = "-";
   }
 
+  const ativo = Array.from(findings).find((f) => f.dataset.active === "true");
+  animarFinding(ativo);
+  sincronizarBotoes(findings, jaVisivel);
   preencherDetalhe(regra);
 }
 
@@ -135,8 +156,31 @@ function prepararSeletorDeRegras() {
   if (bloco) bloco.setAttribute("aria-live", "polite");
 }
 
+// Liga os botoes do primeiro a escolher um finding e a linha da tabela.
+function prepararSeletorDeFindings() {
+  const botoes = document.querySelectorAll(".finding-nav button");
+  const findings = document.querySelectorAll(".finding");
+  if (!botoes.length || !findings.length) return;
+
+  botoes.forEach((botao, indice) => {
+    botao.addEventListener("click", () => {
+      findings.forEach((finding, i) => {
+        finding.dataset.active = String(i === indice);
+        finding.setAttribute("aria-hidden", String(i !== indice));
+      });
+      botoes.forEach((b, i) => b.setAttribute("aria-pressed", String(i === indice)));
+
+      const id = findings[indice].querySelector(".id").textContent;
+      const linha = document.querySelector(`#rules-body tr[data-rule="${id}"]`);
+      if (linha) selecionarRegra(linha);
+      else animarFinding(findings[indice]);
+    });
+  });
+}
+
 // Espera o DOM carregar para poder procurar os elementos da pagina.
 document.addEventListener("DOMContentLoaded", () => {
   prepararRevelacao();
   prepararSeletorDeRegras();
+  prepararSeletorDeFindings();
 });

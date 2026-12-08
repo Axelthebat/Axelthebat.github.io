@@ -16,20 +16,45 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet"> <!-- taste-skill-ignore: a monoespacada so e usada dentro de bloco de codigo real -->
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=2">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <div class="page">
 
-  <header class="top">
-    <h1 class="wordmark" data-reveal>Axel the Bat</h1>
-    <p class="tagline" data-reveal>Small tools for Linux systems: macOS virtual machines on a virtual GPU, and a Kubernetes manifest auditor. MIT licensed.</p>
-  </header>
+  <section class="waterline" aria-labelledby="wl-title">
+    <div class="wl-field wl-top" aria-hidden="true"></div>
+    <div class="wl-field wl-bottom" aria-hidden="true"></div>
 
-  <main>
+    <header class="wl-bar">
+      <a class="wl-mark" href="./">Axel the Bat</a>
+      <nav class="wl-nav" aria-label="Primary">
+        <a href="blog/">Writing</a>
+        <a class="wl-action" href="https://github.com/Axelthebat">See the code</a>
+      </nav>
+    </header>
+
+    <h1 class="wl-head wl-head-top" id="wl-title">
+      <span class="wl-inner">
+        <span class="wl-line">Read</span>
+        <span class="wl-line">the system</span>
+      </span>
+    </h1>
+    <div class="wl-head wl-head-bottom" aria-hidden="true">
+      <span class="wl-inner">
+        <span class="wl-line">Read</span>
+        <span class="wl-line">the system</span>
+      </span>
+    </div>
+
+    <p class="wl-support">I build small security tools for Linux and Kubernetes, and write down how they work.</p>
+  </section>
+
+  <main id="main" tabindex="-1">
 
     <section class="hero">
+      <p class="demo-cmd" data-reveal><code>$ k8s-audit manifests/ --fail-on high</code></p>
       <div class="plinth" data-reveal>
 
         <!-- finding: o formato de saida que o k8s-audit vai produzir -->
@@ -65,16 +90,22 @@
 
       </div>
 
+      <div class="finding-nav" role="group" aria-label="Choose a finding" data-reveal>
+        <button type="button" data-finding="0" aria-pressed="true">K8S-0002 · critical</button>
+        <button type="button" data-finding="1" aria-pressed="false">K8S-0003 · high</button>
+        <button type="button" data-finding="2" aria-pressed="false">K8S-0004 · medium</button>
+      </div>
+
       <a class="hero-action" href="https://github.com/Axelthebat" data-reveal>See the code</a>
-      <p class="hero-note" data-reveal>k8s-audit is in design. The rules on this page are the ones it will enforce, written down before the tool exists so they can be argued with.</p>
+      <p class="hero-note" data-reveal>k8s-audit is still in design. These are the rules it will enforce, written down before the code so you can argue with them.</p>
     </section>
 
     <section class="section intro">
       <div class="column">
         <p data-reveal>I build small tools for Linux systems, and I write down how they work.</p>
-        <p data-reveal>One of them manages macOS virtual machines on Linux, on top of the virtual GPU that reims-vgpu provides. The other one audits Kubernetes manifests and is still in design. Both report and stop: <code>macosvm doctor</code> lists what is missing on your machine, and a finding is one line with a rule and a file.</p>
+        <p data-reveal>One manages macOS virtual machines on Linux, on top of the virtual GPU that reims-vgpu provides. The other audits Kubernetes manifests and is still in design. Both report the problem and stop. <code>macosvm doctor</code> lists what is missing on your machine. A finding is one line with a rule and a file.</p>
         <p data-reveal>I work in Go, Rust and Python, mostly against Linux, containers and cloud infrastructure. Everything I release is MIT licensed and built in the open. A tool you cannot read is a tool you cannot trust.</p>
-        <p data-reveal>This site follows the same rule: the work in the open, and no claim I cannot back with a link. <a href="blog/">Read the design notes</a>.</p>
+        <p data-reveal>This site follows the same rule: every claim here links to its source. <a href="blog/">Read the design notes</a>.</p>
       </div>
     </section>
 
@@ -179,8 +210,8 @@
       <div class="ledger">
         <div class="letter">
           <p data-reveal>I started with a broken homelab and too much curiosity.</p>
-          <p data-reveal>That has not changed much. I like the part of security work where you read a system carefully enough to know exactly what it will do when someone pushes on it. Most of the tooling I write exists because I wanted to see one specific thing clearly, and the general-purpose tool did not show it.</p>
-          <p data-reveal>I work in the open because the alternative is worse. Every question about a scanner should be answerable by reading the code, and every rule should be one you can disagree with. If you think one of my checks is wrong, open an issue and tell me why. I would rather fix it than defend it.</p>
+          <p data-reveal>That has not changed much. I like the part of security work where you read a system carefully enough to know what it will do when someone pushes on it. I write most of these tools because I wanted to see one thing clearly and the general-purpose tool did not show it.</p>
+          <p data-reveal>I work in the open because the alternative is worse. You should be able to answer any question about a scanner by reading its code. Every rule should be one you can disagree with. If you think one of mine is wrong, open an issue and tell me why. I would rather fix it than defend it.</p>
         </div>
 
         <figure class="figure-wide" data-reveal>
